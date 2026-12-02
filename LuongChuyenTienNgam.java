@@ -4,12 +4,14 @@ import java.util.Random;
 
 public class LuongChuyenTienNgam extends Thread {
     private NganHang nganHang;
+    private int tkGui; // moi luong phuc vu 1 tai khoan, giong vi du trong bai giang
     private String tenLuong;
     private Random random = new Random();
 
-    public LuongChuyenTienNgam(NganHang nganHang, String tenLuong) {
+    public LuongChuyenTienNgam(NganHang nganHang, int tkGui) {
         this.nganHang = nganHang;
-        this.tenLuong = tenLuong;
+        this.tkGui = tkGui;
+        this.tenLuong = "Luong TK " + tkGui;
         this.setDaemon(true); // Tự tắt khi đóng cửa sổ ATM
     }
 
@@ -24,7 +26,7 @@ public class LuongChuyenTienNgam extends Thread {
                 break;
             }
 
-            int from = random.nextInt(soTK);
+            int from = tkGui;
             int to = random.nextInt(soTK);
             while (to == from) {
                 to = random.nextInt(soTK);
