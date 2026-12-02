@@ -46,7 +46,7 @@ public class DangNhapGiaoDien extends JFrame {
         txtPin.setHorizontalAlignment(JTextField.CENTER);
         panelPin.add(txtPin, BorderLayout.CENTER);
 
-        lblThongBao = new JLabel("Ma PIN mac dinh cho ca 5 tai khoan: 1234", SwingConstants.CENTER);
+        lblThongBao = new JLabel("Ma PIN mac dinh cho ca " + nganHang.getSoLuongTaiKhoan() + " tai khoan: 1234", SwingConstants.CENTER);
         lblThongBao.setForeground(Color.DARK_GRAY);
 
         panelCenter.add(panelTK);

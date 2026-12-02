@@ -4,15 +4,19 @@ import javax.swing.SwingUtilities;
 
 public class Main {
     public static void main(String[] args) {
+        // Chay "java HeThongATM.Main khongdongbo" de xem loi mat tien khi khong dung synchronized
+        boolean dongBo = !(args.length > 0 && args[0].equalsIgnoreCase("khongdongbo"));
+
         System.out.println("==========================================================");
-        System.out.println("        KHOI DONG HE THONG ATM (5 TAI KHOAN: TK 0 -> 4)   ");
+        System.out.println("   KHOI DONG HE THONG ATM (10 TAI KHOAN: TK 0 -> 9)");
+        System.out.println("   Che do: " + (dongBo ? "CO DONG BO (synchronized)" : "KHONG DONG BO"));
         System.out.println("==========================================================");
 
-        NganHang nganHang = new NganHang(5, 2000000, "1234");
+        NganHang nganHang = new NganHang(10, 2000000, "1234", dongBo);
 
-        // Moi transfer giu khoa 2 giay nen chi chay 2 luong ngam, nhieu hon thi giao dich cua nguoi dung phai cho rat lau
-        for (int i = 1; i <= 2; i++) {
-            new LuongChuyenTienNgam(nganHang, "Luong ngam " + i).start();
+        // 10 luong cho 10 tai khoan, moi luong chuyen tien ngau nhien tu tai khoan cua no
+        for (int i = 0; i < nganHang.getSoLuongTaiKhoan(); i++) {
+            new LuongChuyenTienNgam(nganHang, i).start();
         }
 
         SwingUtilities.invokeLater(() -> {
