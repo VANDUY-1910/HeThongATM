@@ -10,6 +10,11 @@ public class Main {
 
         NganHang nganHang = new NganHang(5, 2000000, "1234");
 
+        // Moi transfer giu khoa 2 giay nen chi chay 2 luong ngam, nhieu hon thi giao dich cua nguoi dung phai cho rat lau
+        for (int i = 1; i <= 2; i++) {
+            new LuongChuyenTienNgam(nganHang, "Luong ngam " + i).start();
+        }
+
         SwingUtilities.invokeLater(() -> {
             DangNhapGiaoDien manHinhDangNhap = new DangNhapGiaoDien(nganHang);
             manHinhDangNhap.setVisible(true);

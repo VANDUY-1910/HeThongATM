@@ -7,6 +7,7 @@ public class NganHang {
     private final int[] accounts;
     private final String[] pins;
     private int numTransacts = 0;
+    private static final int NTEST = 5; // cu 5 giao dich chuyen tien thi kiem tra tong tien 1 lan
 
     private ATMGiaoDien giaoDien;
     private int taiKhoanDangDangNhap = -1;
@@ -85,6 +86,8 @@ public class NganHang {
         System.out.println("[" + nguonGiaoDich + "] Hoan tat va nha khoa!");
         System.out.println("----------------------------------------------------------");
 
+        if (numTransacts % NTEST == 0) test();
+
         if (laNguoiDung) {
             String msg = "Chuyen thanh cong " + dinhDangTien(amount) + " sang TK " + to;
             capNhatKetQua(accounts[from], msg, "- " + dinhDangTien(amount) + " (Chuyen sang TK " + to + ")", true, true);
@@ -141,6 +144,14 @@ public class NganHang {
                     + " | So du moi: " + dinhDangTien(accounts[maTK]));
             capNhatKetQua(accounts[maTK], msg, "+ " + dinhDangTien(soTien) + " (Nap tien mat)", true, true);
         }
+    }
+
+    // Chuyen tien noi bo khong lam thay doi tong tien; chi rut/nap moi lam tong tien thay doi
+    public synchronized void test() {
+        long sum = 0;
+        for (int i = 0; i < accounts.length; i++)
+            sum += accounts[i];
+        System.out.println("[KIEM TRA] Giao dich: " + numTransacts + " | Tong so tien ngan hang: " + dinhDangTien((int) sum));
     }
 
     private void capNhatTrangThai(String trangThai) {
